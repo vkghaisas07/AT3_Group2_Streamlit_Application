@@ -49,34 +49,6 @@ def bitcoin_detail_page():
     
     st.markdown('<h1 class="big-title">BTC Dashboard</h1>', unsafe_allow_html=True)
 
-    # Wake up the API
-    with st.spinner("Waking up prediction API..."):
-        health_response = requests.get("https://bitcoin-prediction-api-rrfq.onrender.com/health/")
-        if health_response.status_code == 200:
-            st.success("API is awake and ready!")
-            api_awake = True
-        else:
-            st.error("Failed to wake up API. Prediction may not work.")
-            api_awake = False
-
-    st.markdown("---")  # Separator
-
-    # Next Day High Prediction
-    st.subheader("📈 Next Day High Prediction")
-    if api_awake:
-        if st.button("Get Prediction"):
-            today = datetime.now().strftime('%Y-%m-%d')
-            response = requests.get(f"https://bitcoin-prediction-api-rrfq.onrender.com/predict/Bitcoin?date={today}")
-            if response.status_code == 200:
-                data = response.json()
-                pred_date = data['prediction']['prediction_day_date']
-                pred_high = data['prediction']['Predicted_high']
-                st.metric(label=f"Predicted High for {pred_date}", value=f"${pred_high}")
-            else:
-                st.error("Failed to fetch prediction")
-    else:
-        st.warning("API is not awake. Please wait 3 min and refresh the page to try again.")
-
     # Data range selector
     data_range = st.selectbox("Select Data Range", ["Daily (7 days)", "6 Months"], index=1)  # Default to 6 Months
 
@@ -146,4 +118,29 @@ def bitcoin_detail_page():
     fig2.update_layout(title=dict(text='BTC EMA Crossover', font=dict(size=24)), xaxis_title='Date', yaxis_title='Price (USD)', hovermode='x unified')
     st.plotly_chart(fig2)
 
+    # Next Day High Prediction
+    st.header("📈 Next Day High Prediction")
+    st.markdown("---")
+    with st.spinner("Waking up prediction API..."):
+        health_response = requests.get("https://bitcoin-prediction-api-rrfq.onrender.com/health/")
+        if health_response.status_code == 200:
+            st.success("API is awake and ready!")
+            api_awake = True
+        else:
+            st.error("Failed to wake up API. Prediction may not work.")
+            api_awake = False
+
+    if api_awake:
+        if st.button("Get Prediction"):
+            today = datetime.now().strftime('%Y-%m-%d')
+            response = requests.get(f"https://bitcoin-prediction-api-rrfq.onrender.com/predict/Bitcoin?date={today}")
+            if response.status_code == 200:
+                data = response.json()
+                pred_date = data['prediction']['prediction_day_date']
+                pred_high = data['prediction']['Predicted_high']
+                st.metric(label=f"Predicted High for {pred_date}", value=f"${pred_high}")
+            else:
+                st.error("Failed to fetch prediction")
+    else:
+        st.warning("API is not awake. Please refresh the page to try again.")
     
