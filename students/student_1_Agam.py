@@ -52,8 +52,10 @@ def bitcoin_detail_page():
     # Next Day High Prediction
     st.header("📈 Next Day High Prediction")
     st.markdown("---")
-    with st.spinner("Waking up prediction API..."):
+    with st.spinner("Waking up prediction API... Please wait for 2 min."):
+        
         health_response = requests.get("https://bitcoin-prediction-api-rrfq.onrender.com/health/")
+        
         if health_response.status_code == 200:
             st.success("API is awake and ready!")
             api_awake = True
@@ -73,7 +75,7 @@ def bitcoin_detail_page():
             else:
                 st.error("Failed to fetch prediction")
     else:
-        st.warning("API is not awake. Please refresh the page to try again.")
+        st.warning("API is not awake. Waking up the API. Please try again in a minute.")
     
 
     # Data range selector
