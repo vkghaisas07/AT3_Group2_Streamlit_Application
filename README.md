@@ -31,7 +31,7 @@ A modern, interactive cryptocurrency dashboard built with Streamlit that allows 
 
 2. **Run the application:**
    ```bash
-   streamlit run app/main.py
+   poetry run streamlit run app/main.py
    ```
 
 ## Usage
