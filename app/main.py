@@ -16,6 +16,8 @@ from app.pages import landing_page
 from students.student_1_Agam import bitcoin_detail_page
 from students.student_2_Atyant import ethereum_detail_page
 from students.student_3_Vaibhav import xrp_detail_page
+from students.student_4_Yanichsa import solana_detail_page
+
 
 
 
