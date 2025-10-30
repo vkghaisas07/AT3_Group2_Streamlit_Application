@@ -2,6 +2,13 @@
 
 A modern, interactive cryptocurrency dashboard built with Streamlit that allows users to track crypto prices, analyze trends, and customize the application theme.
 
+## Contributors
+
+- Agam Singh Saini
+- Atyant
+- Nina
+- Vaibhav Ghaisas
+
 ## Features
 
 ### 🎨 Theme Customization
@@ -24,6 +31,8 @@ A modern, interactive cryptocurrency dashboard built with Streamlit that allows 
 
 ## Installation
 
+### Option 1: Local Installation
+
 1. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
@@ -33,6 +42,97 @@ A modern, interactive cryptocurrency dashboard built with Streamlit that allows 
    ```bash
    poetry run streamlit run app/main.py
    ```
+
+### Option 2: Using Docker
+
+1. **Build the Docker image:**
+   ```bash
+   docker build -t crypto-dashboard .
+   ```
+
+2. **Run the application:**
+   ```bash
+   docker run -p 8501:8501 crypto-dashboard
+   ```
+
+3. **Access the app at:** `http://localhost:8501`
+
+## Deployment
+
+### Docker Deployment
+
+The application includes a Dockerfile for containerized deployment:
+
+- **Base Image**: Python 3.11.4 slim
+- **Port**: 8501
+- **Command**: `streamlit run app/main.py`
+
+#### Prerequisites
+- Docker must be installed on your system. Download from [docker.com](https://www.docker.com/get-started) if needed.
+- Ensure you're in the project root directory (`AT3_Group2_Streamlit_Application`).
+
+#### Steps to Create and Run the Docker Container
+
+1. **Build the Docker Image**
+   ```bash
+   docker build -t crypto-dashboard .
+   ```
+   - This builds a Docker image named `crypto-dashboard` using the Dockerfile.
+   - The build process installs dependencies and copies your application code.
+
+2. **Run the Docker Container**
+   ```bash
+   docker run -p 8501:8501 crypto-dashboard
+   ```
+   - `-p 8501:8501` maps port 8501 from the container to your host machine.
+   - The container starts the Streamlit application automatically.
+
+3. **Access the Application**
+   - Open your web browser and navigate to: `http://localhost:8501`
+   - You should see your crypto dashboard running.
+
+4. **Stop the Container** (when done)
+   - Press `Ctrl+C` in the terminal, or run `docker stop <container_id>` (find ID with `docker ps`).
+
+#### Additional Docker Commands
+- **View running containers:** `docker ps`
+- **View all containers:** `docker ps -a`
+- **Remove a container:** `docker rm <container_id>`
+- **Remove an image:** `docker rmi crypto-dashboard`
+- **Run in detached mode:** `docker run -d -p 8501:8501 crypto-dashboard`
+
+#### Troubleshooting
+- If port 8501 is in use, change mapping: `docker run -p 8502:8501 crypto-dashboard` (access at localhost:8502)
+- Ensure Docker Desktop is running (on Windows/Mac)
+- Check terminal output for build errors
+
+### Local Development
+
+For development, use Poetry or pip as described in Installation.
+
+## Customization
+
+### Adding New Themes
+Create a new `.toml` file in the `themes/` folder with the following structure:
+
+```toml
+[theme]
+primaryColor = "#YOUR_COLOR"
+backgroundColor = "#YOUR_COLOR"
+secondaryBackgroundColor = "#YOUR_COLOR"
+textColor = "#YOUR_COLOR"
+font = "sans serif"  # or "serif" or "monospace"
+
+[server]
+enableCORS = false
+enableXsrfProtection = false
+```
+
+### Adding New Cryptocurrencies
+The application automatically fetches the top 50 cryptocurrencies from CoinGecko. To modify this:
+1. Edit the `get_crypto_list()` function in `main.py`
+2. Adjust the `per_page` parameter for more/fewer cryptos
+3. Modify the `order` parameter to change sorting criteria
 
 ## Usage
 
@@ -52,17 +152,28 @@ A modern, interactive cryptocurrency dashboard built with Streamlit that allows 
 ```
 AT3_Group2_Streamlit_Application/
 ├── app/
-│   └── main.py                 # Main Streamlit application
+│   ├── main.py                 # Main Streamlit application
+│   ├── pages.py                # Landing page logic
+│   ├── crypto_data.py          # Cryptocurrency data fetching
+│   ├── st_theme.py             # Theme application functions
+│   └── __pycache__/
+├── students/
+│   ├── student_1_Agam.py       # Bitcoin detail page
+│   ├── student_2_Atyant.py     # Ethereum detail page
+│   ├── student_3_Vaibhav.py    # XRP detail page
+│   ├── student_4_Yanichsa.py   # Solana detail page
+│   └── __pycache__/
 ├── themes/                     # Sample theme files
 │   ├── dark_theme.toml
 │   ├── light_theme.toml
 │   ├── neon_theme.toml
 │   ├── crypto_theme.toml
 │   └── README.md
-├── .streamlit/
-│   └── config.toml            # Default theme configuration
-├── requirements.txt           # Python dependencies
-└── README.md                 # This file
+├── Dockerfile                  # Docker configuration
+├── pyproject.toml              # Poetry project configuration
+├── requirements.txt            # Python dependencies
+├── README.md                   # This file
+└── github.txt                  # GitHub repository info
 ```
 
 ## Dependencies
@@ -98,29 +209,25 @@ The application supports dynamic theme switching through:
 - 10-minute cache for historical price data
 - Automatic fallback data when APIs are unavailable
 
-## Customization
+## Deployment
 
-### Adding New Themes
-Create a new `.toml` file in the `themes/` folder with the following structure:
+### Docker Deployment
 
-```toml
-[theme]
-primaryColor = "#YOUR_COLOR"
-backgroundColor = "#YOUR_COLOR"
-secondaryBackgroundColor = "#YOUR_COLOR"
-textColor = "#YOUR_COLOR"
-font = "sans serif"  # or "serif" or "monospace"
+The application includes a Dockerfile for containerized deployment:
 
-[server]
-enableCORS = false
-enableXsrfProtection = false
-```
+- **Base Image**: Python 3.11.4 slim
+- **Port**: 8501
+- **Command**: `streamlit run app/main.py`
 
-### Adding New Cryptocurrencies
-The application automatically fetches the top 50 cryptocurrencies from CoinGecko. To modify this:
-1. Edit the `get_crypto_list()` function in `main.py`
-2. Adjust the `per_page` parameter for more/fewer cryptos
-3. Modify the `order` parameter to change sorting criteria
+To deploy using Docker:
+
+1. Build the image: `docker build -t crypto-dashboard .`
+2. Run the container: `docker run -p 8501:8501 crypto-dashboard`
+3. Access at `http://localhost:8501`
+
+### Local Development
+
+For development, use Poetry or pip as described in Installation.
 
 ## Troubleshooting
 
